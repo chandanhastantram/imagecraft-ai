@@ -1,0 +1,84 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 text-white antialiased min-h-screen;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply backdrop-blur-xl bg-white/10 rounded-3xl shadow-glass border border-white/20 p-8 transition-all duration-300 hover:bg-white/15 hover:shadow-glow;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-8 py-4 rounded-full bg-gradient-to-r from-primary-500 to-accent-500 text-white font-semibold transition-all duration-300 hover:scale-105 hover:shadow-glow active:scale-95 focus:outline-none focus:ring-2 focus:ring-primary-400 focus:ring-offset-2 focus:ring-offset-slate-900;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-8 py-4 rounded-full bg-white/10 text-white font-semibold backdrop-blur-sm border border-white/20 transition-all duration-300 hover:bg-white/20 hover:scale-105 active:scale-95;
+  }
+
+  .input-field {
+    @apply w-full px-6 py-4 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-primary-400 focus:border-transparent transition-all duration-300;
+  }
+
+  .upload-zone {
+    @apply relative border-2 border-dashed border-white/30 rounded-3xl p-12 transition-all duration-300 hover:border-primary-400 hover:bg-white/5 cursor-pointer group;
+  }
+
+  .upload-zone.active {
+    @apply border-primary-500 bg-primary-500/10 scale-105;
+  }
+
+  .progress-bar {
+    @apply h-2 rounded-full bg-gradient-to-r from-primary-500 to-accent-500 transition-all duration-500 shadow-glow;
+  }
+
+  .skeleton {
+    @apply animate-shimmer bg-gradient-to-r from-white/5 via-white/10 to-white/5 bg-[length:1000px_100%] rounded-2xl;
+  }
+
+  .comparison-slider {
+    @apply relative overflow-hidden rounded-2xl shadow-2xl;
+  }
+
+  .floating-orb {
+    @apply absolute rounded-full blur-3xl opacity-30 animate-float;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary-400 via-accent-400 to-primary-500 bg-clip-text text-transparent;
+  }
+
+  .bg-mesh {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%);
+    background-size: 400% 400%;
+    animation: gradient-shift 15s ease infinite;
+  }
+
+  @keyframes gradient-shift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
